@@ -50,8 +50,16 @@ This webhook will fire when a candidate or prospect is deleted from Greenhouse. 
       "id": 46194062,
       "status": "hired",
       "opening": {
+        "id": 123456,
         "opening_id": "1234-56",
-        "custom_fields": []
+        "open": false,
+        "opened_at": "2014-11-20T22:49:14Z",
+        "closed_at": "2014-11-25T22:49:14Z",
+        "close_reason": {
+          "id": 678,
+          "name": "Hire - New Headcount"
+        },
+        "custom_fields": {}
       },
       "credited_to": {
         "id": 158104,
@@ -312,6 +320,7 @@ See webhook [common attributes](#common-attributes).
 | `application.job` | Deprecated. Use `application.jobs[]` instead
 | `application.job.close_date` | Deprecated. Use `application.jobs[].closed_at` instead.
 | `application.job.open_date` | Deprecated. Use `application.jobs[].opened_at` instead.
+| `application.opening` | The opening this hire filled, with the same fields as `openings` on the [job webhooks](#job-created). `closed_at` and `close_reason` come from this hire, including when the job stays open because it has other openings or the user chose to keep it open. `opening_id` is the opening's user-facing ID and is `null` if the opening has none, which is common when the hire created the opening. `application.opening` is `null` only when the application has no opening. It used to also be `null` when the opening had no user-facing ID.
 | `application.opening.custom_fields` | This element may be omitted if the organization does not have custom fields for openings enabled.
 
 ## Candidate merged
