@@ -1466,8 +1466,16 @@ analytics.page()
       </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">46194062</span><span class="p">,</span><span class="w">
       </span><span class="nl">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hired"</span><span class="p">,</span><span class="w">
       </span><span class="nl">"opening"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">123456</span><span class="p">,</span><span class="w">
         </span><span class="nl">"opening_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234-56"</span><span class="p">,</span><span class="w">
-        </span><span class="nl">"custom_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="w">
+        </span><span class="nl">"open"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"opened_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-20T22:49:14Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"closed_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2014-11-25T22:49:14Z"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"close_reason"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">678</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hire - New Headcount"</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"custom_fields"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span><span class="w">
       </span><span class="p">},</span><span class="w">
       </span><span class="nl">"credited_to"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
         </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">158104</span><span class="p">,</span><span class="w">
@@ -1758,6 +1766,10 @@ analytics.page()
 <tr>
 <td><code>application.job.open_date</code></td>
 <td>Deprecated. Use <code>application.jobs[].opened_at</code> instead.</td>
+</tr>
+<tr>
+<td><code>application.opening</code></td>
+<td>The opening this hire filled, with the same fields as <code>openings</code> on the <a href="#job-created">job webhooks</a>. <code>closed_at</code> and <code>close_reason</code> come from this hire, including when the job stays open because it has other openings or the user chose to keep it open. <code>opening_id</code> is the opening&#39;s user-facing ID and is <code>null</code> if the opening has none, which is common when the hire created the opening. <code>application.opening</code> is <code>null</code> only when the application has no opening. It used to also be <code>null</code> when the opening had no user-facing ID.</td>
 </tr>
 <tr>
 <td><code>application.opening.custom_fields</code></td>
